@@ -1,10 +1,5 @@
 clusterType: physical
 
-# @input.type: boolean
-# @input.description: Provision this cluster as a Theme cluster — hosts Foreman single-click apps at <app>.<cluster>.apps.<domainName>, ships metrics to the control plane via kube-prometheus-stack, and adds the Theme app registry. Requires domainName.
-# @input.required: false
-theme: false
-
 # Terraform Module Configuration
 # @input.type: string
 # @input.description: the complete URL for the Terraform module for infrastructure provisioning
@@ -27,7 +22,7 @@ email: alerts@konstruct.io
 externalDnsProviderName: aws
 
 # @input.type: boolean
-# @input.description: Enforce Kubernetes NetworkPolicies via the VPC CNI network policy agent. Always on for theme clusters (per-app tenant-isolation policies).
+# @input.description: Enforce Kubernetes NetworkPolicies via the VPC CNI network policy agent.
 # @input.required: false
 enableNetworkPolicy: false
 
@@ -40,16 +35,6 @@ dexIssuerUrl: ""
 # @input.description: Name of the EKS OIDC identity provider config backed by the platform's Dex
 # @input.required: false
 dexProviderName: dex
-
-# @input.type: string
-# @input.description: Theme clusters only — DNS zone Theme apps are served under; apps resolve at <app>.<cluster>.apps.<domainName>
-# @input.required: false
-domainName: konstruct.io
-
-# @input.type: string
-# @input.description: Theme clusters only — Prometheus remote_write endpoint that cluster metrics are shipped to
-# @input.required: false
-prometheusRemoteWriteUrl: "https://prometheus-remote-write.saas.konstruct.io/api/v1/write"
 
 # Wait Job Configuration
 waitJobImage: "dtzar/helm-kubectl:3.19.0"
@@ -101,7 +86,6 @@ waitJobImage: "dtzar/helm-kubectl:3.19.0"
 #                                   workload cluster account
 #   kubefirstMgmtAccountId          AWS account id of the main management cluster
 #   kubefirstMgmtClusterName        name of the main management (control plane)
-#                                   cluster; composes the konstruct operator
-#                                   role granted access on theme clusters
+#                                   cluster
 #   mainMgmtcloudRegion             region of the main management cluster
 # ---------------------------------------------------------------------------
