@@ -1,5 +1,14 @@
-data "civo_kubernetes_cluster" "kubefirst" {
+# Look the cluster up by name, then read it by id. A lookup by name is served
+# from the Civo cluster list, which no longer includes the kubeconfig, so
+# kubeconfig came back empty and yamldecode() below failed. A read by id
+# returns the full cluster, kubeconfig included.
+data "civo_kubernetes_cluster" "kubefirst_lookup" {
   name   = var.cluster_name
+  region = var.cluster_region
+}
+
+data "civo_kubernetes_cluster" "kubefirst" {
+  id     = data.civo_kubernetes_cluster.kubefirst_lookup.id
   region = var.cluster_region
 }
 
