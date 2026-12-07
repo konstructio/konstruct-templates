@@ -57,7 +57,7 @@ spec:
               fi
 
               echo "=== PATCHING SECRET ==="
-              CREDS="https://x-access-token:${RESPONSE}@{{ (urlParse .Values.gitopsRepoUrl).host }}"
+              CREDS="https://x-access-token:${RESPONSE}@{{ (urlParse (regexReplaceAll "^([^/@:]+@)?([^/:]+):([^/].*)$" .Values.gitopsRepoUrl "https://${2}/${3}")).host }}"
 
               if kubectl get secret git-credentials -n crossplane-system &>/dev/null; then
                 echo "Secret exists, patching..."
@@ -147,7 +147,7 @@ spec:
           fi
 
           echo "=== PATCHING SECRET ==="
-          CREDS="https://x-access-token:${RESPONSE}@{{ (urlParse .Values.gitopsRepoUrl).host }}"
+          CREDS="https://x-access-token:${RESPONSE}@{{ (urlParse (regexReplaceAll "^([^/@:]+@)?([^/:]+):([^/].*)$" .Values.gitopsRepoUrl "https://${2}/${3}")).host }}"
 
           if kubectl get secret git-credentials -n crossplane-system &>/dev/null; then
             echo "Secret exists, patching..."
