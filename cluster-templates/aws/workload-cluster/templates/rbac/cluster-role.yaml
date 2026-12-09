@@ -1,4 +1,3 @@
-{{- if not .Values.theme }}
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -7,4 +6,3 @@ rules:
 - apiGroups: [""]
   resources: ["nodes", "pods"]
   verbs: ["get", "list", "watch"]
-{{- end }}
