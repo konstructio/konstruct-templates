@@ -11,12 +11,19 @@ spec:
           bucket   = "{{ .Values.kubefirstStateStoreBucket }}"
           key      = "registry/konstruct-clusters/{{ .Values.workloadClusterName }}/infrastructure/provider-config/terraform.tfstate"
           region = "{{ .Values.mainMgmtcloudRegion }}"
+{{- if .Values.kubefirstMgmtAccountId }}
+          # Management cluster on AWS: the state store is an S3 bucket, reached
+          # with the crossplane provider's own AWS credentials (IRSA).
+          encrypt = true
+{{- else }}
+          # Management cluster on Civo: the state store is a Civo object store.
           endpoint = "https://objectstore.{{ .Values.mainMgmtcloudRegion }}.civo.com"
 
           skip_credentials_validation = true
           skip_metadata_api_check     = true
           skip_region_validation      = true
           force_path_style            = true
+{{- end }}
         }
         required_providers {
           civo = {
