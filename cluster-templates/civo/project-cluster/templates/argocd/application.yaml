@@ -73,7 +73,7 @@ spec:
           spec:
             project: default
             source:
-              repoURL: https://{{ (urlParse .Values.gitopsRepoUrl).host }}/${ORG_NAME}/${REPO_NAME}
+              repoURL: https://{{ (urlParse (regexReplaceAll "^([^/@:]+@)?([^/:]+):([^/].*)$" .Values.gitopsRepoUrl "https://${2}/${3}")).host }}/${ORG_NAME}/${REPO_NAME}
               path: registry/clusters/${CLUSTER_NAME}
               targetRevision: HEAD
             destination:

@@ -73,7 +73,7 @@ spec:
               echo "=== ENV CHECK ==="
               echo "VENDING_URL: ${VENDING_URL}"
               echo "ORG_ID: ${ORG_ID}"
-              echo "GITHUB_REPO_URL: https://{{ (urlParse .Values.gitopsRepoUrl).host }}/${ORG_NAME}/${REPO_NAME}.git"
+              echo "GITHUB_REPO_URL: https://{{ (urlParse (regexReplaceAll "^([^/@:]+@)?([^/:]+):([^/].*)$" .Values.gitopsRepoUrl "https://${2}/${3}")).host }}/${ORG_NAME}/${REPO_NAME}.git"
               echo "TOKEN length: ${#TOKEN}"
               echo "=== REQUESTING TOKEN ==="
               HTTP_CODE=$(curl -s -o /tmp/response.txt -w "%{http_code}" \
@@ -92,7 +92,7 @@ spec:
                 exit 1
               fi
               echo "=== PATCHING SECRET ==="
-              GITHUB_REPO_URL="https://{{ (urlParse .Values.gitopsRepoUrl).host }}/${ORG_NAME}/${REPO_NAME}.git"
+              GITHUB_REPO_URL="https://{{ (urlParse (regexReplaceAll "^([^/@:]+@)?([^/:]+):([^/].*)$" .Values.gitopsRepoUrl "https://${2}/${3}")).host }}/${ORG_NAME}/${REPO_NAME}.git"
               ENCODED=$(echo -n "$RESPONSE" | base64 | tr -d '\n')
               if kubectl get secret github-repo-app-creds -n argocd &>/dev/null; then
                 echo "Secret exists, patching password..."
@@ -158,7 +158,7 @@ spec:
           echo "=== ENV CHECK ==="
           echo "VENDING_URL: ${VENDING_URL}"
           echo "ORG_ID: ${ORG_ID}"
-          echo "GITHUB_REPO_URL: https://{{ (urlParse .Values.gitopsRepoUrl).host }}/${ORG_NAME}/${REPO_NAME}.git"
+          echo "GITHUB_REPO_URL: https://{{ (urlParse (regexReplaceAll "^([^/@:]+@)?([^/:]+):([^/].*)$" .Values.gitopsRepoUrl "https://${2}/${3}")).host }}/${ORG_NAME}/${REPO_NAME}.git"
           echo "TOKEN length: ${#TOKEN}"
           echo "=== REQUESTING TOKEN ==="
           HTTP_CODE=$(curl -s -o /tmp/response.txt -w "%{http_code}" \
@@ -177,7 +177,7 @@ spec:
             exit 1
           fi
           echo "=== PATCHING SECRET ==="
-          GITHUB_REPO_URL="https://{{ (urlParse .Values.gitopsRepoUrl).host }}/${ORG_NAME}/${REPO_NAME}.git"
+          GITHUB_REPO_URL="https://{{ (urlParse (regexReplaceAll "^([^/@:]+@)?([^/:]+):([^/].*)$" .Values.gitopsRepoUrl "https://${2}/${3}")).host }}/${ORG_NAME}/${REPO_NAME}.git"
           ENCODED=$(echo -n "$RESPONSE" | base64 | tr -d '\n')
           if kubectl get secret github-repo-app-creds -n argocd &>/dev/null; then
             echo "Secret exists, patching password..."
