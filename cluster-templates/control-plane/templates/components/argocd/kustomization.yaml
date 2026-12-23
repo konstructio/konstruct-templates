@@ -5,7 +5,7 @@ namespace: argocd
 # To upgrade ArgoCD, increment the version here
 # https://github.com/argoproj/argo-cd/tags
 resources:
-  - github.com:konstructio/manifests.git/argocd/cloud?ref=jokestax-patch-2
+  - github.com:konstructio/manifests.git/argocd/cloud?ref=v3.5.5
   - argocd-ui-httproute.yaml
 
 patchesStrategicMerge:
